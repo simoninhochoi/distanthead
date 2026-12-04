@@ -1,8 +1,10 @@
 title: Teaching
 kicker: Courses
 lede: >-
-  Undergraduate courses: three at Kyonggi University this semester, and three
-  earlier at Seoul National University.
+  Three courses at Kyonggi University this semester, three earlier at Seoul
+  National University, and two at Bilkent University. The syllabi, in public
+  versions, are collected at the end of the page.
+syllabus_label: Syllabus (PDF)
 
 sections:
   - heading: Kyonggi University
@@ -21,6 +23,7 @@ sections:
           analyze sources. It leads to two reports, one a practical assessment
           of a current issue and one a scholarly forecast.
         tags: [Undergraduate, Introductory]
+        syllabus: 2026-fall-kyonggi-international-relations.pdf
 
       - heading: "Globalization and International Relations: Globalization over 13.8 Billion Years"
         kicker: Fall 2026 · Thursdays
@@ -36,6 +39,7 @@ sections:
           the social-science narrative of international politics and political
           economy.
         tags: [Undergraduate, General education]
+        syllabus: 2026-fall-kyonggi-globalization.pdf
 
       - heading: "Regional Politics Seminar: The Unfolding of the East Asian International Order"
         kicker: Fall 2026 · Tuesdays
@@ -53,6 +57,7 @@ sections:
           method, and lectures are paired with student presentations and
           discussion.
         tags: [Undergraduate, Advanced]
+        syllabus: 2026-fall-kyonggi-east-asian-order.pdf
 
   - heading: Seoul National University
     entries:
@@ -72,6 +77,7 @@ sections:
           War through détente to China's rise, and climate and AI. Students write
           two short US–China briefs and a national-strategy paper.
         tags: [Undergraduate, Earlier course]
+        syllabus: 2026-spring-snu-us-china.pdf
 
       - heading: "Korean Diplomatic History: Experience and Evaluation"
         kicker: Fall 2025 · Adjunct lecturer
@@ -86,6 +92,7 @@ sections:
           today. Each student chooses one event and reconstructs it in an essay or
           a work of fiction, or in a team's short film or play.
         tags: [Undergraduate, Earlier course]
+        syllabus: 2025-fall-snu-korean-diplomatic-history.pdf
 
       - heading: East Asian International Political Thought
         kicker: Spring 2025 · Adjunct lecturer
@@ -103,3 +110,68 @@ sections:
           international politics built on East Asian thought, rather than on
           Europe's modernity, might look like.
         tags: [Undergraduate, Earlier course]
+        syllabus: 2025-spring-snu-east-asian-thought.pdf
+
+  - heading: Bilkent University
+    entries:
+      - heading: International Relations Theory
+        kicker: Spring 2024 · Assistant professor
+        gloss: IR theory by theme rather than by school, and what it means to see the world theoretically.
+        body: >-
+          Approaches IR theory by theme rather than school by school, asking what
+          it means to see and experience the world of international relations
+          theoretically. The first part asks what theory, the international, and
+          politics are. The second takes up current challenges: the Anthropocene,
+          technology, and politics among enemies. The third rereads key concepts,
+          from war and peace and power to sovereignty, cosmology, and context, and
+          ends with global and pluriversal IR. Western and non-Western traditions
+          are read side by side. Students take a short quiz on each week's
+          readings and present a critical reflection on one of them.
+        tags: [Undergraduate, Earlier course]
+        syllabus: 2024-spring-bilkent-ir-theory.pdf
+
+      - heading: East Asia and Global Order
+        kicker: Fall 2023 · Assistant professor
+        gloss: A global history of global order, seen from East Asia rather than from Europe.
+        body: >-
+          Reads East Asian international relations since the eleventh-century
+          Song through a global-historical lens, as a history of global order seen
+          from East Asia rather than from Europe. It opens with the debate on
+          global and historical IR and moves through the Song, Mongol, Ming, and
+          Qing orders, the nineteenth-century meeting of orders, the interwar
+          years, the Cold War, and détente, to the rise of China and a pluralizing
+          planetary order. Undergraduates write a critical review paper; graduate
+          students write response papers and a research proposal.
+        tags: [Undergraduate, Graduate, Earlier course]
+        syllabus: 2023-fall-bilkent-east-asia-global-order.pdf
+
+syllabi:
+  heading: Syllabi
+  note: >-
+    Public versions. Contact details, offices, classrooms, meeting times, and
+    calendar dates have been removed.
+  entries:
+    - name: International Relations
+      file: 2026-fall-kyonggi-international-relations.pdf
+      desc: Kyonggi University · Fall 2026 · in Korean
+    - name: "Globalization and International Relations: Globalization over 13.8 Billion Years"
+      file: 2026-fall-kyonggi-globalization.pdf
+      desc: Kyonggi University · Fall 2026 · in Korean
+    - name: "Regional Politics Seminar: The Unfolding of the East Asian International Order"
+      file: 2026-fall-kyonggi-east-asian-order.pdf
+      desc: Kyonggi University · Fall 2026 · in Korean
+    - name: "East Asian International Politics: Rethinking US–China Relations"
+      file: 2026-spring-snu-us-china.pdf
+      desc: Seoul National University · Spring 2026 · in Korean
+    - name: "Korean Diplomatic History: Experience and Evaluation"
+      file: 2025-fall-snu-korean-diplomatic-history.pdf
+      desc: Seoul National University · Fall 2025 · in Korean
+    - name: East Asian International Political Thought
+      file: 2025-spring-snu-east-asian-thought.pdf
+      desc: Seoul National University · Spring 2025 · in Korean
+    - name: International Relations Theory
+      file: 2024-spring-bilkent-ir-theory.pdf
+      desc: Bilkent University · Spring 2024 · in English
+    - name: East Asia and Global Order
+      file: 2023-fall-bilkent-east-asia-global-order.pdf
+      desc: Bilkent University · Fall 2023 · in English

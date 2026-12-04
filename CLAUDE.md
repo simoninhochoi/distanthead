@@ -74,6 +74,23 @@ cp _build/cv/choi-cv.pdf static/files/choi-cv.pdf
   차면 벌어질 자리가 없어 연도가 마지막 낱말에 들러붙는다(`Hawaii Press.forthcoming`).
 - 같은 내용의 마크다운본이 `Projects/Jobs/Choi_CV.md` 에도 있다. **한쪽만 고치면 갈라진다.**
 
+## 실라버스
+
+강의 페이지 맨 아래 「실라버스」 칸과 강좌 카드의 `syllabus:` 배지가 `static/files/syllabi/*.pdf` 를
+가리킨다. **PDF 의 정본은 `_build/syllabi/src/*.md`(공개용 본문)다.** 원본 강의계획서는 각 강의
+폴더와 구글 드라이브(빌켄트)에 그대로 있고, 공개판에서는 연락처·연구실·강의실·수업 시간·날짜,
+비공개 링크(claude.ai·구글 문서), 미간행 원고, 운영 공지를 뺐다.
+
+```bash
+py -3.14 _build/syllabi/make_public_kgu.py       # 경기대 세 과목 원본 → src/ (서울대 셋은 src/ 를 손으로 고친다)
+py -3.14 _build/syllabi/make_public_bilkent.py   # 빌켄트 docx(G:) → src/
+py -3.14 _build/syllabi/build_pdfs.py            # src/*.md → static/files/syllabi/*.pdf
+```
+
+- weasyprint·markdown 은 `py -3.14` 에만 있다(공용 venv 에는 없다).
+- make_public_* 는 고칠 자리를 정확히 못 찾으면 멈춘다. 원본이 바뀌어 멈추면 그 자리를 다시 맞춘다.
+- 새 실라버스를 올리면 `data/{en,ko}/teaching.yaml` 의 `syllabi.entries` 와 해당 강좌의 `syllabus:` 를 함께 고친다.
+
 ## 빌드
 
 Hugo 바이너리는 저장소에 없다. 로컬에서 볼 때는 내려받아 쓴다.

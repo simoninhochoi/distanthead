@@ -27,6 +27,25 @@
           {{- with $e.url }}
           <div style="margin-top:0.7rem;"><a class="badge badge-link" href="{{ . }}" rel="noopener">{{ $e.url_label }}</a></div>
           {{- end }}
+          {{- with $e.syllabus }}
+          <div style="margin-top:0.7rem;"><a class="badge badge-link" href="{{ printf "files/syllabi/%s" . | relURL }}">{{ $s.syllabus_label }}</a></div>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+    {{- with $s.syllabi }}
+    <div class="res-group" id="syllabi">
+      <h3>{{ .heading }}</h3>
+      {{- with .note }}
+      <p style="font-size:0.81rem; color:var(--muted); line-height:1.65; margin:-0.4rem 0 1rem;">{{ . }}</p>
+      {{- end }}
+      <div class="res-grid">
+        {{- range .entries }}
+        <div class="res-card">
+          <div class="name"><a href="{{ printf "files/syllabi/%s" .file | relURL }}">{{ .name }}</a></div>
+          <div class="desc">{{ .desc }}</div>
         </div>
         {{- end }}
       </div>
