@@ -24,8 +24,10 @@ hero:
     What is closest is reached at a distance, in thick description,
     and by the longest way around.
   description: >-
-    I work on East Asian order, the US–China rivalry, middle power strategy,
-    and the political forms that artificial intelligence is beginning to assume.
+    I work on <span class="ink-u">East Asian order</span>, the
+    <span class="ink-o">US–China rivalry</span>,
+    <span class="ink-u">middle power strategy</span>, and the political forms
+    that <span class="ink-u">artificial intelligence</span> is beginning to assume.
 
 about:
   title: About
