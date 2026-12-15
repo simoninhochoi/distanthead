@@ -1,0 +1,32 @@
+{{- $d := index .Site.Data .Site.Language.Lang -}}
+{{- $s := $d.site -}}
+# {{ $s.name }} ({{ $s.name_alt }})
+
+> {{ partial "fn/plain.html" $s.meta_description }}
+
+- {{ partial "fn/plain.html" $s.affiliation }}
+- {{ $s.degree }}
+- ORCID: https://orcid.org/{{ $s.orcid }}
+- Email: {{ $s.email }}
+
+{{ $s.ui.llms_note }}
+
+## {{ $s.ui.llms_pages }}
+
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "fn/plain.html" $s.hero.description }}
+{{- range .Site.RegularPages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "fn/plain.html" (partial "fn/page-data.html" .).lede }}
+{{- end }}
+
+## {{ $s.ui.llms_files }}
+{{ with .OutputFormats.Get "llmsfull" }}
+- [llms-full.txt]({{ .Permalink }}): {{ $s.ui.llms_full }}
+{{- end }}
+- [choi-cv.pdf]({{ absURL "files/choi-cv.pdf" }}): {{ $s.ui.llms_cv_pdf }}
+
+## Optional
+{{ range .Translations }}
+{{- with .OutputFormats.Get "llms" }}
+- [{{ $s.ui.llms_other_lang }}]({{ .Permalink }})
+{{- end }}
+{{- end }}

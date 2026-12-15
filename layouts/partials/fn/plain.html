@@ -1,0 +1,3 @@
+{{- /* An HTML snippet from data/*.yaml as plain text: <br> becomes a space,
+       tags go, entities are decoded. For meta tags, JSON-LD and llms.txt. */ -}}
+{{- return (. | default "" | replaceRE `<br\s*/?>` " " | plainify | htmlUnescape | strings.TrimSpace) -}}

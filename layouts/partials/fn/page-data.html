@@ -1,0 +1,5 @@
+{{- /* The data/<lang>/*.yaml record behind a page, chosen by its layout. */ -}}
+{{- $key := index (dict "research" "research" "publication" "publications" "wip" "wip" "seminars" "seminars" "teaching" "teaching" "resources" "resources" "cv" "cv") .Layout -}}
+{{- $rec := dict -}}
+{{- with $key }}{{ $rec = index (index $.Site.Data $.Site.Language.Lang) . }}{{ end -}}
+{{- return $rec -}}

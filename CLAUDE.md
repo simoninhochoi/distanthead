@@ -118,6 +118,22 @@ hugo --gc -b "http://localhost:8099/" -d /tmp/preview
 python -m http.server 8099 --directory /tmp/preview
 ```
 
+## AI·검색엔진용 출력
+
+템플릿이 `data/` 에서 자동으로 뽑으므로 따로 손볼 파일은 없다.
+
+- **`/llms.txt`·`/ko/llms.txt`** — AI 에이전트용 색인. **`/llms-full.txt`** — 모든 페이지 본문을 한 마크다운으로.
+  홈 페이지의 추가 출력 형식이다(`hugo.toml` 의 `outputFormats`, 템플릿 `layouts/index.llms*.txt`).
+  새 페이지를 더하면 `layouts/partials/fn/page-data.html` 의 레이아웃→데이터 대응표와
+  `index.llmsfull.txt` 에 그 절을 함께 넣는다.
+- **meta description** 은 홈이 `site.meta_description`, 나머지는 「이름 — 페이지 제목. 그 데이터의 `lede`」다.
+  `lede` 를 고치면 검색 요약도 바뀐다.
+- **JSON-LD**(`layouts/partials/jsonld.html`) — WebSite·Person·현재 페이지. 논문 페이지는 영문 데이터에서
+  `ScholarlyArticle` 을 만든다. 국문 논문은 `original` 이 `name`, 영문 번역이 `alternateName` 이다.
+  다른 곳의 본인 프로필(Google Scholar, 교원 페이지 등)은 `site.yaml` 의 **`same_as`** 에 더한다.
+- **`robots.txt`·사이트맵은 도메인 루트에서만 읽힌다.** `/distanthead/robots.txt` 는 크롤러가 보지 않으므로
+  실제 robots 는 `simoninhochoi/simoninhochoi.github.io` 저장소의 루트 파일이다.
+
 ## 함정
 
 - **YAML 스칼라 안의 `: ` 는 매핑으로 읽힌다.** 논문 제목은 거의 다 콜론 이중 구조라

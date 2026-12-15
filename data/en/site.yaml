@@ -9,6 +9,10 @@ affiliation: Assistant Professor,<br><span class="inst">Department of Political 
 degree: Ph.D. in Political Science, Johns Hopkins University
 email: inho.choi86@gmail.com
 orcid: 0000-0003-2826-5775
+# Profiles elsewhere that are the same person (JSON-LD sameAs). Add Google
+# Scholar, the university faculty page, Wikidata and so on as they exist.
+same_as:
+  - https://orcid.org/0000-0003-2826-5775
 
 meta_description: >-
   Inho Choi is an assistant professor in the Department of Political Science and
@@ -79,6 +83,14 @@ home:
       value: International politics of AI
 
 ui:
+  llms_pages: Pages
+  llms_files: Files
+  llms_cv_pdf: Curriculum vitae (PDF)
+  llms_full: Every page of this site as one Markdown file
+  llms_other_lang: Korean edition of this file
+  llms_note: >-
+    This file is generated from the same data as the website and is rebuilt
+    with it. Bibliographic details are given in the original language.
   skip: Skip to content
   main_nav: Main navigation
   cv_link: Curriculum vitae

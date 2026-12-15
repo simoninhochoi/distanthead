@@ -1,0 +1,142 @@
+{{- $d := index .Site.Data .Site.Language.Lang -}}
+{{- $s := $d.site -}}
+{{- $pages := dict -}}
+{{- range .Site.RegularPages }}{{ $pages = merge $pages (dict .Layout .) }}{{ end -}}
+# {{ $s.name }} ({{ $s.name_alt }})
+
+> {{ partial "fn/plain.html" $s.meta_description }}
+
+- {{ partial "fn/plain.html" $s.affiliation }}
+- {{ $s.degree }}
+- ORCID: https://orcid.org/{{ $s.orcid }}
+- Email: {{ $s.email }}
+- Web: {{ .Permalink }}
+
+{{ $s.ui.llms_note }}
+
+## {{ .Title }}
+
+Source: {{ .Permalink }}
+
+{{ partial "fn/plain.html" $s.hero.tagline }}
+
+{{ range $s.about.body -}}
+{{ partial "fn/plain.html" . }}
+
+{{ end -}}
+
+{{- with $d.research }}
+## {{ .title }}
+
+Source: {{ (index $pages "research").Permalink }}
+
+{{ partial "fn/plain.html" .lede }}
+{{ range .areas }}
+### {{ .label }}. {{ partial "fn/plain.html" .heading }}
+
+*{{ partial "fn/plain.html" .gloss }}*
+
+{{ range .body -}}
+{{ partial "fn/plain.html" . }}
+
+{{ end -}}
+{{- with .strands }}
+{{ $d.research.strands_label }}:
+{{ range . }}
+- {{ partial "fn/plain.html" . }}
+{{- end }}
+{{ end }}
+{{- end }}
+{{- end }}
+
+{{- with $d.publications }}
+## {{ .title }}
+
+Source: {{ (index $pages "publication").Permalink }}
+
+{{ partial "fn/plain.html" .lede }}
+{{ $entries := .entries }}
+{{- range .groups }}
+### {{ .heading }}
+{{ $ids := .entries }}
+{{- range $entries }}
+{{- if in $ids .id }}
+- "{{ partial "fn/plain.html" .title }}"
+{{- with .coauthor }} ({{ . }}){{ end }}
+{{- with .original }} {{ . }}{{ end }}. {{ partial "fn/plain.html" .venue }}{{ with .volume }} {{ . }}{{ end }} ({{ .year }}).
+{{- with .doi }} https://doi.org/{{ . }}{{ end }}
+{{- with .url }} {{ . }}{{ end }}
+{{- with .lang }} [{{ . }}]{{ end }}
+{{- end }}
+{{- end }}
+{{ end }}
+{{- end }}
+
+{{- with $d.wip }}
+## {{ .title }}
+
+Source: {{ (index $pages "wip").Permalink }}
+
+{{ partial "fn/plain.html" .lede }} {{ partial "fn/plain.html" .note }}
+{{ range .entries }}
+### {{ partial "fn/plain.html" .heading }}
+
+*{{ .status }}*
+
+{{ partial "fn/plain.html" .abstract }}
+{{ end }}
+{{- end }}
+
+{{- range $key := slice "seminars" "teaching" }}
+{{- with index $d $key }}
+## {{ .title }}
+
+Source: {{ (index $pages $key).Permalink }}
+
+{{ partial "fn/plain.html" .lede }}
+{{ range .sections }}
+### {{ .heading }}
+{{ range .entries }}
+#### {{ partial "fn/plain.html" .heading }}
+
+{{ with .kicker }}*{{ . }}*. {{ end }}{{ partial "fn/plain.html" .body }}
+{{- with .url }} {{ . }}{{ end }}
+{{- with .syllabus }} Syllabus: {{ absURL (printf "files/syllabi/%s" .) }}{{ end }}
+{{ end }}
+{{- end }}
+{{- with .syllabi }}
+### {{ .heading }}
+
+{{ partial "fn/plain.html" .note }}
+{{ range .entries }}
+- [{{ partial "fn/plain.html" .name }}]({{ absURL (printf "files/syllabi/%s" .file) }}): {{ .desc }}
+{{- end }}
+{{ end }}
+{{- end }}
+{{- end }}
+
+{{- with $d.resources }}
+## {{ .title }}
+
+Source: {{ (index $pages "resources").Permalink }}
+
+{{ partial "fn/plain.html" .lede }}
+{{ range .groups }}
+### {{ .heading }}
+{{ range .entries }}
+- [{{ partial "fn/plain.html" .name }}]({{ .url }}): {{ partial "fn/plain.html" .desc }}
+{{- end }}
+{{ end }}
+{{- end }}
+
+{{- with $d.cv }}
+## {{ .title }}
+
+Source: {{ (index $pages "cv").Permalink }}
+
+{{ partial "fn/plain.html" .lede }} PDF: {{ absURL "files/choi-cv.pdf" }}
+{{- end }}
+
+## {{ $s.home.contact_title }}
+
+{{ partial "fn/plain.html" $s.home.contact_body }} {{ $s.email }}

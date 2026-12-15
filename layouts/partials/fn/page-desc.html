@@ -1,0 +1,10 @@
+{{- /* Meta description: the home page uses site.meta_description; every other
+       page says whose it is, what it is, and then its own lede. */ -}}
+{{- $s := (index .Site.Data .Site.Language.Lang).site -}}
+{{- $desc := partial "fn/plain.html" $s.meta_description -}}
+{{- if not .IsHome -}}
+  {{- with (partial "fn/page-data.html" .).lede -}}
+    {{- $desc = printf "%s — %s. %s" $s.name (strings.TrimSuffix "." $.Title) (partial "fn/plain.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $desc -}}

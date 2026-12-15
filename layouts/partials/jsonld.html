@@ -1,0 +1,95 @@
+{{- /* schema.org graph for every page: the site, the person, and this page.
+       The publications page also lists each article, built from the English
+       entries so that both language editions describe the same records.
+       The person's @id is the English home page in both editions, so that the
+       two editions name one person rather than two. */ -}}
+{{- $d := index .Site.Data .Site.Language.Lang -}}
+{{- $s := $d.site -}}
+{{- $root := (index .Sites 0).Home.Permalink -}}
+{{- $personID := printf "%s#person" $root -}}
+{{- $siteID := printf "%s#website" $root -}}
+{{- $person := dict "@id" $personID -}}
+
+{{- $topics := slice -}}
+{{- range $d.research.areas }}{{ $topics = $topics | append (partial "fn/plain.html" .heading) }}{{ end -}}
+{{- $alt := slice -}}
+{{- range split $s.name_alt " · " }}{{ $alt = $alt | append (strings.TrimSpace .) }}{{ end -}}
+{{- $uni := dict "@type" "CollegeOrUniversity" "name" $s.institution -}}
+
+{{- $graph := slice
+  (dict
+    "@type" "WebSite"
+    "@id" $siteID
+    "url" $root
+    "name" $s.title
+    "alternateName" $s.title_sub
+    "inLanguage" (slice "en" "ko")
+    "author" $person
+    "about" $person)
+  (dict
+    "@type" "Person"
+    "@id" $personID
+    "name" $s.name
+    "alternateName" $alt
+    "jobTitle" $s.role
+    "worksFor" $uni
+    "affiliation" $uni
+    "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Johns Hopkins University")
+    "description" (partial "fn/plain.html" $s.meta_description)
+    "knowsAbout" $topics
+    "image" (absURL "images/profile.jpeg")
+    "email" (printf "mailto:%s" $s.email)
+    "url" .Site.Home.Permalink
+    "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" $s.orcid)
+    "sameAs" $s.same_as)
+-}}
+
+{{- $pageType := "WebPage" -}}
+{{- if .IsHome }}{{ $pageType = "ProfilePage" }}{{ else if eq .Layout "publication" }}{{ $pageType = "CollectionPage" }}{{ end -}}
+{{- $page := dict
+  "@type" $pageType
+  "@id" .Permalink
+  "url" .Permalink
+  "name" (cond .IsHome (printf "%s — %s" $s.title $s.title_sub) .Title)
+  "description" (partial "fn/page-desc.html" .)
+  "inLanguage" .Site.Language.LanguageCode
+  "isPartOf" (dict "@id" $siteID)
+  "about" $person
+-}}
+{{- if .IsHome }}{{ $page = merge $page (dict "mainEntity" $person) }}{{ end -}}
+
+{{- if eq .Layout "publication" -}}
+  {{- $arts := slice -}}
+  {{- range (index .Site.Data "en").publications.entries -}}
+    {{- $e := . -}}
+    {{- $authors := slice $person -}}
+    {{- with .coauthor -}}
+      {{- range split (strings.TrimPrefix "with " .) " and " }}{{ $authors = $authors | append (dict "@type" "Person" "name" (strings.TrimSpace .)) }}{{ end -}}
+    {{- end -}}
+    {{- $container := partial "fn/plain.html" .venue -}}
+    {{- with findRESubmatch `<em>(.*?)</em>` .venue 1 }}{{ $container = partial "fn/plain.html" (index (index . 0) 1) }}{{ end -}}
+    {{- $a := dict
+      "@type" "ScholarlyArticle"
+      "headline" (partial "fn/plain.html" .title)
+      "name" (partial "fn/plain.html" .title)
+      "author" $authors
+      "datePublished" (string .year)
+      "isPartOf" (dict "@type" "Periodical" "name" $container)
+      "inLanguage" (cond (isset . "lang") "ko" "en")
+    -}}
+    {{- if hasPrefix .venue "in " }}{{ $a = merge $a (dict "@type" "Chapter" "isPartOf" (dict "@type" "Book" "name" $container)) }}{{ end -}}
+    {{- /* A Korean paper's Korean title is the real one; the English is a translation. */ -}}
+    {{- with .original -}}
+      {{- $orig := partial "fn/plain.html" (strings.Trim . "「」") -}}
+      {{- $a = merge $a (dict "headline" $orig "name" $orig "alternateName" (partial "fn/plain.html" $e.title)) -}}
+    {{- end -}}
+    {{- with .doi }}{{ $a = merge $a (dict "url" (printf "https://doi.org/%s" .) "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) }}{{ else }}{{ with .url }}{{ $a = merge $a (dict "url" .) }}{{ end }}{{ end -}}
+    {{- $arts = $arts | append (slice $a) -}}
+  {{- end -}}
+  {{- $page = merge $page (dict "hasPart" $arts) -}}
+{{- end -}}
+
+{{- $graph = $graph | append (slice $page) -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}
+</script>

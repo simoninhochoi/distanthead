@@ -9,6 +9,10 @@ affiliation: <span class="inst">경기대학교 정치외교학전공</span><br>
 degree: 미국 존스홉킨스대학교 정치학 박사
 email: inho.choi86@gmail.com
 orcid: 0000-0003-2826-5775
+# Profiles elsewhere that are the same person (JSON-LD sameAs). Add Google
+# Scholar, the university faculty page, Wikidata and so on as they exist.
+same_as:
+  - https://orcid.org/0000-0003-2826-5775
 
 meta_description: >-
   최인호는 경기대학교 정치외교학전공 조교수다. 동아시아 국제질서, 미중 경쟁,
@@ -72,6 +76,14 @@ home:
       value: 인공지능의 국제정치
 
 ui:
+  llms_pages: 페이지
+  llms_files: 파일
+  llms_cv_pdf: 이력서(PDF, 영문)
+  llms_full: 이 사이트의 모든 페이지를 한 마크다운 파일로
+  llms_other_lang: 이 파일의 영문판
+  llms_note: >-
+    이 파일은 웹사이트와 같은 데이터에서 생성되며 사이트와 함께 다시 만들어진다.
+    서지 사항은 원어 그대로 둔다.
   skip: 본문으로 건너뛰기
   main_nav: 주요 메뉴
   cv_link: 이력서
