@@ -6,6 +6,20 @@
 에서 가져왔다 — 스티키 헤더, 모티프 위의 가운데 히어로, 교차 밴드 섹션, 카드 그리드,
 세리프 표제 + 산세리프 본문. 팔레트만 먹빛(slate)·구릿빛(copper)으로 갈라놓았다.
 
+## 클라우드 세션에서 ROG 컴퓨터 파일 다루기
+
+클라우드(Claude Code on the web) 세션에서 **ROG 컴퓨터의 파일을 불러오거나 저장하는 일은
+전부 구글 드라이브를 거친다.**
+
+- **불러오기**: ROG 의 파일이 필요하면 Google Drive 커넥터로 드라이브에서 찾아 읽는다
+  (`search_files` → `read_file_content` / `download_file_content`).
+- **저장하기**: ROG 로 보내야 할 산출물은 드라이브에 올린다(`create_file` / `update_file`).
+  ROG 에서는 드라이브 동기화(`G:`)로 받는다.
+- Remote Control 로 ROG 를 세션에 붙이려 하지 않는다(`list_computer_folders`·
+  `request_computer_folder` 쓰지 않음). 본문의 `G:`·`Projects/…` 같은 로컬 경로가 필요하면
+  드라이브의 같은 경로에서 찾는다.
+- 찾는 파일이 드라이브에 없으면 추측해서 만들지 말고, ROG 에서 드라이브에 올려 달라고 말한다.
+
 ## 구조
 
 ```
