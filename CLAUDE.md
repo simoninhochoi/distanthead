@@ -130,7 +130,8 @@ python -m http.server 8099 --directory /tmp/preview
   `lede` 를 고치면 검색 요약도 바뀐다.
 - **JSON-LD**(`layouts/partials/jsonld.html`) — WebSite·Person·현재 페이지. 논문 페이지는 영문 데이터에서
   `ScholarlyArticle` 을 만든다. 국문 논문은 `original` 이 `name`, 영문 번역이 `alternateName` 이다.
-  다른 곳의 본인 프로필(Google Scholar, 교원 페이지 등)은 `site.yaml` 의 **`same_as`** 에 더한다.
+  본인만 가리키는 다른 프로필(Google Scholar, Wikidata 등)은 `site.yaml` 의 **`same_as`** 에 더한다.
+  학과 교수소개 목록은 여러 사람이 함께 있으므로 `same_as` 가 아니라 `department_url`(→ `worksFor` 의 `url`)에 둔다.
 - **`robots.txt`·사이트맵은 도메인 루트에서만 읽힌다.** `/distanthead/robots.txt` 는 크롤러가 보지 않으므로
   실제 robots 는 `simoninhochoi/simoninhochoi.github.io` 저장소의 루트 파일이다.
 

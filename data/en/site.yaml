@@ -9,8 +9,14 @@ affiliation: Assistant Professor,<br><span class="inst">Department of Political 
 degree: Ph.D. in Political Science, Johns Hopkins University
 email: inho.choi86@gmail.com
 orcid: 0000-0003-2826-5775
-# Profiles elsewhere that are the same person (JSON-LD sameAs). Add Google
-# Scholar, the university faculty page, Wikidata and so on as they exist.
+# The department's faculty list at Kyonggi. It lists the whole department, so it
+# goes in JSON-LD as the department's url (worksFor), not in same_as below.
+# The per-person "상세보기" link on that page returns 404 (checked 2026-12-15).
+department: Department of Political Science and International Relations
+department_url: https://www.kyonggi.ac.kr/psd/contents.do?key=7303
+department_label: Faculty page
+# Profiles elsewhere that are only this person (JSON-LD sameAs). Add Google
+# Scholar, Wikidata and so on as they exist.
 same_as:
   - https://orcid.org/0000-0003-2826-5775
 

@@ -9,6 +9,9 @@
 - {{ partial "fn/plain.html" $s.affiliation }}
 - {{ $s.degree }}
 - ORCID: https://orcid.org/{{ $s.orcid }}
+{{- with $s.department_url }}
+- {{ $s.department_label }}: {{ . }}
+{{- end }}
 - Email: {{ $s.email }}
 - Web: {{ .Permalink }}
 
